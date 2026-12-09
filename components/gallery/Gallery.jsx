@@ -344,11 +344,11 @@ export default function Gallery() {
             </div>
           </div>
 
-          <div className="hidden lg:grid lg:grid-cols-3 md:grid-cols-1 items-center mt-16 lg:mt-4 w-[min(1024px,90vw)]">
+          {/*           <div className="hidden lg:grid lg:grid-cols-3 md:grid-cols-1 items-center mt-16 lg:mt-4 w-[min(1024px,90vw)]">
             <div className="h-8 text-xl italic font-liberation text-blackCustom">
               {activeCoord}
             </div>
-          </div>
+          </div> */}
         </section>
       )}
 
