@@ -9,12 +9,12 @@ import {
 } from '../../lib/hooks';
 import { buildSanityImageUrl } from '../../lib/imageUtils';
 import { AnimatePresence } from 'framer-motion';
-
-import GalleryList from './GalleryList';
+/* 
+import GalleryList from './GalleryList'; */
 import GalleryGridMore from './GalleryGridMore';
 import GalleryProjetCartel from './GalleryProjetCartel';
 import GalleryMobile from './GalleryMobile';
-
+/* import GalleryViewToggle from './GalleryViewToggle'; */
 const VIEW_SWITCH_FADE_MS = 180;
 
 function getProjectDateMs(project) {
@@ -329,7 +329,16 @@ export default function Gallery() {
                     onFilterClick={centerWorksSectionOnScreen}
                   />
                 )}
-
+                {/* {view === 'list' && (
+                  <GalleryList
+                    key="list"
+                    projects={projectsChrono}
+                    view={view}
+                    onViewChange={handleViewChange}
+                    onProjectSelect={handleProjectSelect}
+                    setActiveCoord={handleSetActiveCoord}
+                  />
+                )} */}
                 {view === 'mobile' && (
                   <GalleryMobile
                     key="mobile"
