@@ -7,7 +7,7 @@ import {
   getSanityImageDeliveryUrl,
   isSanityCdnUrl,
 } from '../../lib/imageUtils';
-import GalleryViewToggle from './GalleryViewToggle';
+/*  */
 
 // ==========================================
 // 1. CONSTANTES & UTILITAIRES
@@ -92,8 +92,8 @@ function Sidebar({
   onFilterClick,
 }) {
   return (
-    <div className="w-48 flex flex-col pt-8 mx-4 shrink-0 overflow-y-auto no-scrollbar pb-16">
-      <GalleryViewToggle view={view} onViewChange={onViewChange} />
+    <div className="w-48 flex flex-col mx-4 shrink-0 overflow-y-auto no-scrollbar pb-16">
+      {/* <GalleryViewToggle view={view} onViewChange={onViewChange} /> */}
       <div className="flex flex-col my-6">
         {FILTERS.map(f => (
           <button

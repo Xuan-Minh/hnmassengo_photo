@@ -132,8 +132,6 @@ export default function Gallery() {
 
       if (width < 768 && view !== 'mobile') {
         dispatch({ type: 'UPDATE_STATE', payload: { view: 'mobile' } });
-      } else if (width >= 768 && width < 1024 && view !== 'list') {
-        dispatch({ type: 'UPDATE_STATE', payload: { view: 'list' } });
       } else if (width >= 1024 && view === 'mobile') {
         dispatch({ type: 'UPDATE_STATE', payload: { view: 'grid' } });
       }
@@ -331,16 +329,7 @@ export default function Gallery() {
                     onFilterClick={centerWorksSectionOnScreen}
                   />
                 )}
-                {view === 'list' && (
-                  <GalleryList
-                    key="list"
-                    projects={projectsChrono}
-                    view={view}
-                    onViewChange={handleViewChange}
-                    onProjectSelect={handleProjectSelect}
-                    setActiveCoord={handleSetActiveCoord}
-                  />
-                )}
+
                 {view === 'mobile' && (
                   <GalleryMobile
                     key="mobile"
