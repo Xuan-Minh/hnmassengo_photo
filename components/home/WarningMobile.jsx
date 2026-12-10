@@ -82,11 +82,9 @@ export default function WarningMobile({ onClose }) {
 
       {/* La div centrale */}
       <div className="relative max-w-md flex flex-col items-center justify-center p-8">
-        <div className="w-24 h-24 md:w-32 md:h-32 flex items-center justify-center mb-6 relative z-10">
-          <span className="text-whiteCustom text-xs">GIF ici</span>
-        </div>
+        <div className="w-24 h-24 md:w-32 md:h-32 flex items-center justify-center mb-6 relative z-10"></div>
 
-        <h2 className="text-2xl font-bold font-playfair text-whiteCustom relative z-10">
+        <h2 className="text-sm font-bold font-playfair text-whiteCustom relative z-10">
           Expérience optimisée sur ordinateur
         </h2>
 
