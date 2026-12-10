@@ -53,7 +53,7 @@ export default function ContactInfo({ onOpenLegal }) {
             {contactT('info.copyright', { author: SITE_CONFIG.author })}
           </p>
           <AnimatedUnderlineLink
-            href="mailto:naux.pro@gmail.com"
+            href="https://www.instagram.com/howaboutxu/"
             target="_blank"
             rel="noopener noreferrer"
           >
