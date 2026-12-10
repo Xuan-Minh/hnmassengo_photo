@@ -180,9 +180,17 @@ function DesktopLightbox({
         </div>
       </div>
 
-      <footer className="hidden lg:flex w-full flex-shrink-0 border-t border-whiteCustom/20 px-8 md:px-16 py-6 items-center justify-between mt-auto">
-        <div className="text-xl italic">{project.coords}</div>
-        <div className="text-xl">{project.name}</div>
+      <footer className="hidden lg:grid grid-cols-3 w-full flex-shrink-0 border-t border-whiteCustom/20 px-8 md:px-16 py-6 items-center mt-auto">
+        {/* Colonne de gauche : Vide (pour équilibrer) */}
+        <div className="text-xl italic"></div>
+
+        {/* Colonne du milieu : Centrée */}
+        <div className="text-xl italic text-center">
+          {currentIndex + 1} / {images?.length}
+        </div>
+
+        {/* Colonne de droite : Alignée à droite */}
+        <div className="text-xl text-right truncate">{project.name}</div>
       </footer>
     </>
   );
