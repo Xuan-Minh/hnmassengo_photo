@@ -66,38 +66,6 @@ function reducer(state, action) {
 // 2. SOUS-COMPOSANTS UI
 // ==========================================
 
-function NextButton({ isExiting, onClick }) {
-  const [state, dispatch] = useReducer((s, action) => ({ ...s, ...action }), {
-    hovered: false,
-    clickCount: 0,
-  });
-  const { hovered, clickCount } = state;
-
-  const rotateValue = (isExiting ? -90 : 0) + clickCount * 360;
-
-  return (
-    <button
-      type="button"
-      aria-label="next"
-      onClick={e => {
-        dispatch({ clickCount: clickCount + 1 });
-        onClick?.(e);
-      }}
-      onMouseEnter={() => dispatch({ hovered: true })}
-      onMouseLeave={() => dispatch({ hovered: false })}
-      className={`px-6 py-3 text-xl text-whiteCustom lg:hidden font-medium font-liberation transition-colors duration-300 ${hovered ? 'opacity-100 backdrop-blur-[2px]' : 'text-greyCustom opacity-85'}`}
-    >
-      <motion.span
-        className="inline-block mr-2"
-        initial={false}
-        animate={{ rotate: rotateValue }}
-        transition={{ duration: 0.4, ease: 'easeInOut' }}
-      />
-      <span className="text-whiteCustom">next</span>
-    </button>
-  );
-}
-
 function SlideshowBackground({
   desktopSrcs,
   mobileSrcs,
@@ -509,15 +477,7 @@ export default function LoadingOverlay({ initialImages }) {
 
         <div
           className={`absolute bottom-16 left-1/2 -translate-x-1/2 z-20 transition-opacity duration-500 ${canDismiss ? 'opacity-100' : 'opacity-0 pointer-events-none'}`}
-        >
-          <NextButton
-            isExiting={isExiting}
-            onClick={e => {
-              e.stopPropagation();
-              if (canDismiss) dismiss();
-            }}
-          />
-        </div>
+        ></div>
       </div>
     </motion.div>
   );
