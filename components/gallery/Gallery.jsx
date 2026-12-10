@@ -28,16 +28,9 @@ function getProjectDateMs(project) {
   return Number.isFinite(ms) ? ms : null;
 }
 
-const getInitialView = () => {
-  if (typeof window !== 'undefined' && window.innerWidth < 1024) {
-    return 'mobile';
-  }
-  return 'grid';
-};
-
 const initialState = {
   projects: [],
-  view: getInitialView(), // <-- On initialise dynamiquement
+  view: 'grid', // <-- On initialise dynamiquement
   pendingView: null,
   isViewSwitching: false,
   selectedProject: null,
@@ -56,9 +49,11 @@ function reducer(state, action) {
 export default function Gallery() {
   const { locale } = useParams();
 
-  // ==========================================
-  // HOOKS D'ORIENTATION ET D'ÉCRAN
-  // ==========================================
+  const [isMounted, setIsMounted] = useState(false);
+  useEffect(() => {
+    setIsMounted(true);
+  }, []);
+
   const isSmallScreen = useIsMobile(1024);
   const isLandscape = useOrientation();
 
@@ -262,6 +257,8 @@ export default function Gallery() {
     dispatch({ type: 'UPDATE_STATE', payload: { activeCoord: coord } });
   }, []);
 
+  if (!isMounted) return null;
+
   return (
     <>
       {/* ========================================== */}
@@ -304,11 +301,10 @@ export default function Gallery() {
       {(!isMobile || isLandscape) && (
         <section
           id="works"
-          // La galerie passe en z-[100] au lieu de z-[9999]
-          className={`flex flex-col items-center justify-center w-full overflow-hidden bg-background ${
+          className={`flex flex-col items-center justify-center w-full bg-background ${
             isMobile && isLandscape
-              ? 'fixed inset-0 z-[100] h-[100dvh]'
-              : 'relative h-screen'
+              ? 'fixed inset-0 z-[100] h-[100dvh] overflow-hidden' // Mode bloqué pour mobile paysage
+              : 'relative h-screen' // Mode normal pour desktop
           }`}
         >
           <div
@@ -329,7 +325,7 @@ export default function Gallery() {
               }`}
             >
               <AnimatePresence mode="wait">
-                {view === 'grid' && (
+                {view === 'grid' && !isMobile && (
                   <GalleryGridMore
                     key="grid"
                     projects={projectsChrono}
@@ -350,7 +346,7 @@ export default function Gallery() {
                     setActiveCoord={handleSetActiveCoord}
                   />
                 )} */}
-                {view === 'mobile' && (
+                {view === 'mobile' && isMobile && (
                   <GalleryMobile
                     key="mobile"
                     projects={projectsRecentFirst}
