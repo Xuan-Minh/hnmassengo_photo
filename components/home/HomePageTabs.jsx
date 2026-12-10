@@ -13,6 +13,7 @@ import { buildSanityImageUrl } from '../../lib/imageUtils';
 import { AnimatePresence, m } from 'framer-motion';
 import CustomLightbox from '../gallery/cartel/CustomLightbox';
 import { createPortal } from 'react-dom';
+import WarningMobile from './WarningMobile.jsx';
 
 // ==========================================
 // VARIABLES GLOBALES & UTILITAIRES
@@ -323,7 +324,7 @@ function WindowItem({
     switch (win._type) {
       case 'windowBio': {
         return (
-          <div className="p-4 overflow-y-auto scrollbar-hide text-blackCustom w-[85vw] md:w-[35vw] lg:w-[35vw] xl:w-[40vw] lg:h-[50vw] xl:h-[47.5vw] 2xl:h-[40vw]">
+          <div className="p-4 overflow-y-auto scrollbar-hide text-blackCustom w-[85vw] md:w-[35vw] lg:w-[35vw] xl:w-[40vw] lg:h-[50vw] xl:h-[45vw] 2xl:h-[40vw]">
             <div className="float-left w-[35%] mr-4 mb-2">
               <Image
                 src={win.photo ? buildSanityImageUrl(win.photo) : heroImage}
@@ -335,7 +336,7 @@ function WindowItem({
             </div>
 
             {textWin && (
-              <div className="md:text-sm lg:text-[15px] 2xl:text-base leading-relaxed text-justify preserve-lines whitespace-pre-line font-liberation italic">
+              <div className="md:text-sm lg:text-[14px] 2xl:text-base leading-relaxed text-justify preserve-lines whitespace-pre-line font-liberation italic">
                 {portableTextToPlain(
                   localizeField(textWin.content, locale, [])
                 )}
@@ -545,6 +546,7 @@ export default function HomePageTabs() {
   const { locale = 'fr' } = useParams();
   const [lastSeen, setLastSeen] = useState('...');
   const [windows, setWindows] = useState([]);
+  const [showMobileWarning, setShowMobileWarning] = useState(true); // Ajoute ce state
   const isMobile = useIsMobile(768);
 
   const [desktopLightbox, setDesktopLightbox] = useState({
@@ -699,7 +701,7 @@ export default function HomePageTabs() {
             </div>
 
             <div className="border border-blackCustom bg-background rounded-b-md overflow-hidden">
-              <div className="p-4 h-[35vh] overflow-y-auto scrollbar-hide">
+              <div className="p-4 h-[20vh] overflow-y-auto scrollbar-hide">
                 <div className="float-left w-[40%] mr-4 mb-2">
                   <Image
                     src={
@@ -735,7 +737,6 @@ export default function HomePageTabs() {
                   onClick={() => setBioModalOpen(false)}
                 >
                   <m.div
-                    // 1. Le conteneur parent devient transparent, on lui donne juste le gap-1
                     className="w-full max-w-sm max-h-[70vh] flex flex-col gap-1 shadow-2xl"
                     initial={{ y: 20, scale: 0.95 }}
                     animate={{ y: 0, scale: 1 }}
@@ -743,7 +744,6 @@ export default function HomePageTabs() {
                     transition={{ duration: 0.2 }}
                     onClick={e => e.stopPropagation()}
                   >
-                    {/* 2. Le Header (avec ses propres bordures et son rounded-t-md) */}
                     <div
                       className="flex items-center justify-between border border-blackCustom gap-2 p-2 rounded-t-md shrink-0"
                       style={{ backgroundColor: getTabColor(bioWin) }}
@@ -764,7 +764,6 @@ export default function HomePageTabs() {
                       </button>
                     </div>
 
-                    {/* 3. Le Contenu (avec ses propres bordures, son fond, et son rounded-b-md) */}
                     <div className="p-4 overflow-y-auto border border-blackCustom bg-background rounded-b-md">
                       <div className="float-left w-[35%] mr-4 mb-2">
                         <Image
@@ -887,7 +886,6 @@ export default function HomePageTabs() {
                   onClick={() => setRecoModalOpen(false)}
                 >
                   <m.div
-                    // 1. Le conteneur parent devient transparent, on lui donne juste le gap-1
                     className="w-full max-w-sm max-h-[70vh] flex flex-col gap-1 shadow-2xl"
                     initial={{ y: 20, scale: 0.95 }}
                     animate={{ y: 0, scale: 1 }}
@@ -895,7 +893,6 @@ export default function HomePageTabs() {
                     transition={{ duration: 0.2 }}
                     onClick={e => e.stopPropagation()}
                   >
-                    {/* 2. Le Header (avec ses propres bordures et son rounded-t-md) */}
                     <div
                       className="flex items-center justify-between border border-blackCustom gap-2 p-2 rounded-t-md shrink-0"
                       style={{ backgroundColor: getTabColor(recoWin) }}
@@ -911,7 +908,6 @@ export default function HomePageTabs() {
                       </button>
                     </div>
 
-                    {/* 3. Le Contenu (avec ses propres bordures, son fond, et son rounded-b-md) */}
                     <div className="p-4 overflow-y-auto border border-blackCustom bg-background rounded-b-md">
                       <ul className="list-disc list-inside text-[14px] text-blackCustom flex flex-col gap-4">
                         {recoWin.recommandation &&
@@ -982,6 +978,14 @@ export default function HomePageTabs() {
             </div>
           </div>
         ))}
+        <AnimatePresence>
+          {showMobileWarning && (
+            <WarningMobile
+              key="warning"
+              onClose={() => setShowMobileWarning(false)}
+            />
+          )}
+        </AnimatePresence>
       </section>
     );
   }
