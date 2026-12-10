@@ -1,5 +1,5 @@
 'use client';
-import { useEffect, useMemo, useReducer, useCallback } from 'react';
+import { useEffect, useMemo, useReducer, useCallback, useState } from 'react';
 import { useParams } from 'next/navigation';
 import client from '../../lib/sanity.client';
 import {
@@ -59,8 +59,20 @@ export default function Gallery() {
   // ==========================================
   // HOOKS D'ORIENTATION ET D'ÉCRAN
   // ==========================================
-  const isMobile = useIsMobile(1024); // Capte les tel même en paysage
+  const isSmallScreen = useIsMobile(1024);
   const isLandscape = useOrientation();
+
+  // NOUVEAU : On vérifie si c'est un appareil tactile (téléphone/tablette)
+  const [isTouchDevice, setIsTouchDevice] = useState(false);
+  useEffect(() => {
+    if (typeof window !== 'undefined') {
+      setIsTouchDevice(
+        navigator.maxTouchPoints > 0 || 'ontouchstart' in window
+      );
+    }
+  }, []);
+
+  const isMobile = isSmallScreen && isTouchDevice;
 
   const [state, dispatch] = useReducer(reducer, initialState);
   const {
