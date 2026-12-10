@@ -734,10 +734,13 @@ export default function HomePageTabs() {
                   animate={{ opacity: 1 }}
                   exit={{ opacity: 0 }}
                   transition={{ duration: 0.2 }}
-                  onClick={() => setBioModalOpen(false)}
+                  onClick={e => {
+                    e.stopPropagation();
+                    setBioModalOpen(false);
+                  }}
                 >
                   <m.div
-                    className="w-full max-w-sm max-h-[70vh] flex flex-col gap-1 shadow-2xl"
+                    className="w-full max-w-sm max-h-[90vh] flex flex-col gap-1 shadow-2xl"
                     initial={{ y: 20, scale: 0.95 }}
                     animate={{ y: 0, scale: 1 }}
                     exit={{ y: 20, scale: 0.95 }}
@@ -780,7 +783,7 @@ export default function HomePageTabs() {
                       </div>
 
                       {textWin && (
-                        <div className="md:text-sm lg:text-[14px] text-blackCustom  leading-relaxed text-justify preserve-lines whitespace-pre-line font-liberation italic">
+                        <div className="md:text-[10px] lg:text-[14px] text-blackCustom  leading-relaxed text-justify preserve-lines whitespace-pre-line font-liberation italic">
                           {portableTextToPlain(
                             localizeField(textWin.content, locale, [])
                           )}
@@ -883,10 +886,13 @@ export default function HomePageTabs() {
                   animate={{ opacity: 1 }}
                   exit={{ opacity: 0 }}
                   transition={{ duration: 0.2 }}
-                  onClick={() => setRecoModalOpen(false)}
+                  onClick={e => {
+                    e.stopPropagation();
+                    setRecoModalOpen(false);
+                  }}
                 >
                   <m.div
-                    className="w-full max-w-sm max-h-[70vh] flex flex-col gap-1 shadow-2xl"
+                    className="w-full max-w-sm max-h-[90vh] flex flex-col gap-1 shadow-2xl"
                     initial={{ y: 20, scale: 0.95 }}
                     animate={{ y: 0, scale: 1 }}
                     exit={{ y: 20, scale: 0.95 }}

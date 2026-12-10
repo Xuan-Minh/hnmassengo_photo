@@ -156,24 +156,60 @@ function DesktopLightbox({
             />
           </div>
 
+          {/* BOUTON PREVIOUS */}
           <button
-            className="absolute left-32 top-0 h-full w-[20%] z-30 flex items-center justify-start pl-8 md:pl-0 group cursor-pointer"
+            className="absolute left-2 md:left-16 top-1/2 -translate-y-1/2 z-30 flex items-center justify-center md:justify-start w-10 h-10 md:w-[15%] md:h-full md:top-0 md:translate-y-0 group cursor-pointer"
             onClick={() => goToIndex(currentIndex - 1)}
             tabIndex={0}
             type="button"
+            aria-label="Image précédente"
           >
-            <span className="text-xl italic text-white opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+            {/* Version Mobile : Flèche ronde */}
+            <div className="md:hidden flex items-center justify-center w-full h-full rounded-full bg-black/50 backdrop-blur-sm text-white hover:bg-black/80 transition-colors">
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
+                <polyline points="15 18 9 12 15 6"></polyline>
+              </svg>
+            </div>
+            {/* Version Desktop : Texte au survol */}
+            <span className="hidden md:block text-xl italic text-white opacity-0 group-hover:opacity-100 transition-opacity duration-300 pl-8">
               previous
             </span>
           </button>
 
+          {/* BOUTON NEXT */}
           <button
             type="button"
-            className="absolute right-32 top-0 h-full w-[20%] z-30 flex items-center justify-end pr-8 md:pr-0 group cursor-pointer"
+            className="absolute right-2 md:right-16 top-1/2 -translate-y-1/2 z-30 flex items-center justify-center md:justify-end w-10 h-10 md:w-[15%] md:h-full md:top-0 md:translate-y-0 group cursor-pointer"
             onClick={() => goToIndex(currentIndex + 1)}
             tabIndex={0}
+            aria-label="Image suivante"
           >
-            <span className="text-xl italic text-white opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+            {/* Version Mobile : Flèche ronde */}
+            <div className="md:hidden flex items-center justify-center w-full h-full rounded-full bg-black/50 backdrop-blur-sm text-white hover:bg-black/80 transition-colors">
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
+                <polyline points="9 18 15 12 9 6"></polyline>
+              </svg>
+            </div>
+            {/* Version Desktop : Texte au survol */}
+            <span className="hidden md:block text-xl italic text-white opacity-0 group-hover:opacity-100 transition-opacity duration-300 pr-8">
               next
             </span>
           </button>
