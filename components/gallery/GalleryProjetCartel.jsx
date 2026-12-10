@@ -65,7 +65,7 @@ export default function GalleryProjetCartel({ project, onClose }) {
         role="dialog"
         aria-labelledby="project-title"
       >
-        <main className="flex w-full md:w-[55%] h-full border-r border-blackCustom p-8 md:p-16 flex-col overflow-y-auto bg-background relative z-10">
+        <main className="flex w-full md:w-[55%] h-auto md:h-full flex-1 border-r border-blackCustom p-8 md:p-16 flex-col overflow-y-auto bg-background relative z-10">
           <div>
             <button
               type="button"
@@ -76,7 +76,6 @@ export default function GalleryProjetCartel({ project, onClose }) {
               back
             </button>
           </div>
-
           <section className="flex flex-col items-start my-8">
             <div className="mb-8">
               <h2
@@ -107,14 +106,16 @@ export default function GalleryProjetCartel({ project, onClose }) {
           </section>
         </main>
 
-        {/* Colonne de droite : Carrousel (desktop uniquement test) */}
-        <ImageMarquee
-          images={project.images}
-          onClick={idx => {
-            setLightboxIndex(idx);
-            setLightboxOpen(true);
-          }}
-        />
+        {/* Colonne de droite : Carrousel */}
+        <div className="w-full md:w-[45%] h-[40vh] md:h-full shrink-0 relative">
+          <ImageMarquee
+            images={project.images}
+            onClick={idx => {
+              setLightboxIndex(idx);
+              setLightboxOpen(true);
+            }}
+          />
+        </div>
       </m.section>
 
       {/* Lightbox */}
