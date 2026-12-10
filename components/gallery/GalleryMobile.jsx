@@ -102,19 +102,18 @@ const MainViewer = ({
     const deltaY = touchStart.y - e.changedTouches[0].clientY;
 
     if (Math.abs(deltaX) > Math.abs(deltaY) && Math.abs(deltaX) > 40) {
-      if (deltaX > 0)
-        navigateListNext(); // Swipe vers la gauche (Suivant)
-      else navigateListPrev(); // Swipe vers la droite (Précédent)
+      if (deltaX > 0) navigateListNext();
+      else navigateListPrev();
     }
 
     setTouchStart({ x: null, y: null });
   };
-  // ========================
 
   if (!currentListDisplaySrc) return null;
 
   return (
     <div
+      // On garde w-full et h-full
       className="relative w-full h-full flex items-center justify-center"
       onTouchStart={handleTouchStart}
       onTouchEnd={handleTouchEnd}
@@ -128,7 +127,8 @@ const MainViewer = ({
             navigateListPrev();
           }
         }}
-        className="absolute left-2 md:left-12 xl:left-32 z-20 opacity-60 hover:opacity-100 p-2 shrink-0 text-blackCustom hover:text-whiteCustom transition-all"
+        // J'ai reculé la flèche de gauche pour ne pas taper dans le notch
+        className="absolute left-2 lg:left-6 z-20 opacity-60 hover:opacity-100 p-2 shrink-0 text-blackCustom hover:text-whiteCustom transition-all"
       >
         <ArrowLeft />
       </button>
@@ -137,7 +137,8 @@ const MainViewer = ({
         type="button"
         id={project?.id ? `project-start-${project.id}` : undefined}
         onClick={() => onProjectSelect(project)}
-        className="relative w-full aspect-[4/5] md:aspect-auto md:h-full cursor-pointer px-10 md:px-24 flex-row group"
+        // J'ai remplacé md:px-24 par md:px-8 (32px) pour laisser respirer l'image sur mobile paysage
+        className="relative w-full h-full cursor-pointer px-8 md:px-12 flex-row group flex items-center justify-center"
         tabIndex={0}
         aria-pressed="false"
         onKeyDown={e => {
@@ -147,33 +148,37 @@ const MainViewer = ({
           }
         }}
       >
-        <Image
-          key={`${project?.id}-${currentImageIndex}`}
-          src={currentListDisplaySrc}
-          alt={project?.name || ''}
-          fill
-          sizes="(max-width: 1024px) 100vw, 70vw"
-          className={`object-contain transition-all group-hover:scale-[1.02] hover:opacity-70 ${
-            isMobile ? 'duration-150' : 'duration-300'
-          } ${
-            isTransitioning || (!isListImageLoaded && !listImageError)
-              ? 'opacity-0'
-              : 'opacity-100'
-          }`}
-          onLoad={() =>
-            dispatch({
-              type: 'UPDATE_STATE',
-              payload: { isListImageLoaded: true },
-            })
-          }
-          priority={!isMobile}
-        />
+        <div className="relative w-full h-full max-h-[100dvh]">
+          <Image
+            key={`${project?.id}-${currentImageIndex}`}
+            src={currentListDisplaySrc}
+            alt={project?.name || ''}
+            fill
+            sizes="(max-width: 1024px) 100vw, 70vw"
+            // object-contain garde l'image entière sans la rogner
+            className={`object-contain transition-all group-hover:scale-[1.02] hover:opacity-70 ${
+              isMobile ? 'duration-150' : 'duration-300'
+            } ${
+              isTransitioning || (!isListImageLoaded && !listImageError)
+                ? 'opacity-0'
+                : 'opacity-100'
+            }`}
+            onLoad={() =>
+              dispatch({
+                type: 'UPDATE_STATE',
+                payload: { isListImageLoaded: true },
+              })
+            }
+            priority={!isMobile}
+          />
+        </div>
       </button>
 
       <button
         type="button"
         onClick={navigateListNext}
-        className="absolute right-2 md:right-12 xl:right-32 z-20 opacity-60 hover:opacity-100 transition-all p-2 shrink-0 text-accent hover:text-whiteCustom"
+        // J'ai reculé la flèche de droite aussi
+        className="absolute right-2 lg:right-6 z-20 opacity-60 hover:opacity-100 transition-all p-2 shrink-0 text-accent hover:text-whiteCustom"
       >
         <ArrowRight />
       </button>
@@ -181,20 +186,25 @@ const MainViewer = ({
   );
 };
 
-const MobileNavTop = ({ projects, currentProjectIndex, navigateToImage }) => {
-  const midIndex = Math.ceil(projects.length / 2);
+const MobileNav = ({ projects, currentProjectIndex, navigateToImage }) => {
   return (
-    <div className="lg:hidden w-full mt-10 mb-2">
-      <div className="flex flex-wrap justify-center gap-x-6 gap-y-3">
+    <div className="lg:hidden w-[40%] h-full min-h-0 flex flex-col">
+      <div
+        className="flex-1 overflow-y-auto overflow-x-hidden w-full py-8 no-scrollbar"
+        // On s'assure d'avoir au moins 24px, mais plus si le notch est là
+        style={{
+          paddingLeft: 'max(24px, env(safe-area-inset-left))',
+          paddingRight: '24px',
+        }}
+      >
         {projects.map((p, idx) => {
-          if (idx >= midIndex) return null;
           const isActive = idx === currentProjectIndex;
           return (
             <button
               type="button"
               key={p.id}
               onClick={() => navigateToImage(idx, 0)}
-              className={`text-[13px] font-liberation whitespace-nowrap transition-all ${
+              className={`text-[13px] w-full shrink-0 font-liberation whitespace-nowrap text-left transition-all mb-3 ${
                 isActive ? 'font-bold opacity-100' : 'opacity-40'
               }`}
             >
@@ -211,42 +221,6 @@ const MobileNavTop = ({ projects, currentProjectIndex, navigateToImage }) => {
     </div>
   );
 };
-
-const MobileNavBottom = ({
-  projects,
-  currentProjectIndex,
-  navigateToImage,
-}) => {
-  const midIndex = Math.ceil(projects.length / 2);
-  return (
-    <div className="lg:hidden w-full px-4 mt-2 mb-8">
-      <div className="flex flex-wrap justify-center gap-x-6 gap-y-3">
-        {projects.map((p, idx) => {
-          if (idx < midIndex) return null;
-          const isActive = idx === currentProjectIndex;
-          return (
-            <button
-              type="button"
-              key={p.id}
-              onClick={() => navigateToImage(idx, 0)}
-              className={`text-[13px] font-liberation whitespace-nowrap transition-all ${
-                isActive ? 'font-bold opacity-100' : 'opacity-40'
-              }`}
-            >
-              <span
-                className="inline box-decoration-clone bg-[linear-gradient(currentColor,currentColor)] bg-no-repeat [background-position:0_100%] transition-[background-size,color] duration-300 ease-in-out"
-                style={{ backgroundSize: isActive ? '100% 1px' : '0% 1px' }}
-              >
-                {p.name}
-              </span>
-            </button>
-          );
-        })}
-      </div>
-    </div>
-  );
-};
-
 // ==========================================
 // 3. CUSTOM HOOK : LOGIQUE DE GALERIE
 // ==========================================
@@ -492,13 +466,16 @@ export default function GalleryMobile({
   } = state;
 
   return (
-    <div className="w-full h-[100dvh] flex flex-col justify-between">
-      <MobileNavTop
+    <div
+      // Utilisation des classes safe-area de ton tailwind.config.js
+      className="w-full h-[100dvh] flex flex-row lg:hidden pl-safe-left pr-safe-right"
+    >
+      <MobileNav
         projects={projects}
         currentProjectIndex={currentProjectIndex}
         navigateToImage={navigateToImage}
       />
-      <div className="flex-1 relative w-full h-full flex items-center justify-center overflow-hidden">
+      <div className="flex-1 relative w-full p-2 h-full flex items-center justify-center overflow-hidden">
         <MainViewer
           currentListDisplaySrc={currentListDisplaySrc}
           project={projects[currentProjectIndex]}
@@ -513,11 +490,6 @@ export default function GalleryMobile({
           onProjectSelect={onProjectSelect}
         />
       </div>
-      <MobileNavBottom
-        projects={projects}
-        currentProjectIndex={currentProjectIndex}
-        navigateToImage={navigateToImage}
-      />
     </div>
   );
 }

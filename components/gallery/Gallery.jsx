@@ -28,16 +28,22 @@ function getProjectDateMs(project) {
   return Number.isFinite(ms) ? ms : null;
 }
 
+const getInitialView = () => {
+  if (typeof window !== 'undefined' && window.innerWidth < 1024) {
+    return 'mobile';
+  }
+  return 'grid';
+};
+
 const initialState = {
   projects: [],
-  view: 'grid',
+  view: getInitialView(), // <-- On initialise dynamiquement
   pendingView: null,
   isViewSwitching: false,
   selectedProject: null,
   overlayOpen: false,
   activeCoord: '',
 };
-
 function reducer(state, action) {
   switch (action.type) {
     case 'UPDATE_STATE':
@@ -64,7 +70,7 @@ export default function Gallery() {
     isViewSwitching,
     selectedProject,
     overlayOpen,
-    activeCoord,
+    /*     activeCoord, */
   } = state;
 
   // Gérer le scroll quand un overlay est ouvert
@@ -127,19 +133,12 @@ export default function Gallery() {
 
   // Basculement automatique des vues selon la taille de l'écran
   useEffect(() => {
-    const handleResize = () => {
-      const width = window.innerWidth;
-
-      if (width < 768 && view !== 'mobile') {
-        dispatch({ type: 'UPDATE_STATE', payload: { view: 'mobile' } });
-      } else if (width >= 1024 && view === 'mobile') {
-        dispatch({ type: 'UPDATE_STATE', payload: { view: 'grid' } });
-      }
-    };
-    handleResize();
-    window.addEventListener('resize', handleResize);
-    return () => window.removeEventListener('resize', handleResize);
-  }, [view]);
+    if (isMobile && view !== 'mobile') {
+      dispatch({ type: 'UPDATE_STATE', payload: { view: 'mobile' } });
+    } else if (!isMobile && view === 'mobile') {
+      dispatch({ type: 'UPDATE_STATE', payload: { view: 'grid' } });
+    }
+  }, [isMobile, view]); // Se déclenche si isMobile change ou si la vue change
 
   // Tri global des données
   const projectsChrono = useMemo(() => {

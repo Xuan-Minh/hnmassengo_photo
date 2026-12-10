@@ -44,7 +44,7 @@ export default function ImageMarquee({ images, onClick }) {
   }, [images, y]);
 
   return (
-    <div className="hidden md:flex flex-col w-full h-full relative bg-background">
+    <div className="flex flex-col w-full h-full relative bg-background">
       <div className="w-full h-full overflow-hidden relative">
         <m.div ref={trackRef} className="flex flex-col" style={{ y }}>
           {allImages.map((img, index, item) => (

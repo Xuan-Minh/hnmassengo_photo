@@ -31,6 +31,12 @@ const liberation = localFont({
   display: 'swap',
   variable: '--font-liberation',
 });
+export const viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  viewportFit: 'cover',
+};
+
 export default async function RootLayout({ children }) {
   let locale = 'fr';
 
