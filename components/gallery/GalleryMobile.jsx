@@ -121,14 +121,7 @@ const MainViewer = ({
       <button
         type="button"
         onClick={navigateListPrev}
-        onKeyDown={e => {
-          if (e.key === 'Enter' || e.key === 'Space') {
-            e.preventDefault();
-            navigateListPrev();
-          }
-        }}
-        // J'ai reculé la flèche de gauche pour ne pas taper dans le notch
-        className="absolute left-2 lg:left-6 z-20 opacity-60 hover:opacity-100 p-2 shrink-0 text-blackCustom hover:text-whiteCustom transition-all"
+        className="absolute left-4 md:left-12 xl:left-32 z-20 opacity-60 hover:opacity-100 p-2 shrink-0 text-blackCustom hover:text-whiteCustom transition-all"
       >
         <ArrowLeft />
       </button>
@@ -177,23 +170,20 @@ const MainViewer = ({
       <button
         type="button"
         onClick={navigateListNext}
-        // J'ai reculé la flèche de droite aussi
-        className="absolute right-2 lg:right-6 z-20 opacity-60 hover:opacity-100 transition-all p-2 shrink-0 text-accent hover:text-whiteCustom"
+        className="absolute right-4 md:right-12 xl:right-32 z-20 opacity-60 hover:opacity-100 transition-all p-2 shrink-0 text-accent hover:text-whiteCustom"
       >
         <ArrowRight />
       </button>
     </div>
   );
 };
-
 const MobileNav = ({ projects, currentProjectIndex, navigateToImage }) => {
   return (
     <div className="lg:hidden w-[40%] h-full min-h-0 flex flex-col">
       <div
         className="flex-1 overflow-y-auto overflow-x-hidden w-full py-8 no-scrollbar"
-        // On s'assure d'avoir au moins 24px, mais plus si le notch est là
         style={{
-          paddingLeft: 'max(24px, env(safe-area-inset-left))',
+          paddingLeft: 'max(32px, env(safe-area-inset-left))',
           paddingRight: '24px',
         }}
       >
