@@ -89,13 +89,21 @@ function DesktopLightbox({
             />
           </div>
 
-          <div className="relative z-10 w-full h-full lg:w-auto lg:h-auto flex items-center justify-center p-6 pb-16 lg:p-0">
+          <div className="relative z-10 w-full h-full lg:w-auto lg:h-auto flex items-center justify-center p-6 pb-8 lg:p-0">
             <m.div
               key={currentIndex}
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.3 }}
-              className="relative flex items-center justify-center w-fullr h-full lg:w-auto lg:h-auto"
+              drag="x"
+              dragConstraints={{ left: 0, right: 0 }}
+              dragElastic={0.2}
+              onDragEnd={(e, { offset }) => {
+                if (offset.x < -50)
+                  goToIndex(currentIndex + 1); // Swipe gauche
+                else if (offset.x > 50) goToIndex(currentIndex - 1); // Swipe droite
+              }}
+              className="relative flex items-center justify-center w-full h-full lg:w-auto lg:h-auto cursor-grab active:cursor-grabbing"
             >
               {!isCurrentLoaded && !hasCurrentError && (
                 <div className="absolute inset-0 bg-white/5 animate-pulse rounded-lg" />
