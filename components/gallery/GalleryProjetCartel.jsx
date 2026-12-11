@@ -56,7 +56,7 @@ export default function GalleryProjetCartel({ project, onClose }) {
 
       {/* Panneau du cartel */}
       <m.section
-        className="absolute inset-0 h-[100dvh] w-full bg-background flex flex-col md:flex-row shadow-2xl pointer-events-auto"
+        className="absolute inset-0 h-[100dvh] w-full bg-background flex flex-col min-[500px]:flex-row shadow-2xl pointer-events-auto overflow-hidden"
         initial={{ x: '100%' }}
         animate={{ x: 0 }}
         exit={{ x: '100%' }}
@@ -65,49 +65,49 @@ export default function GalleryProjetCartel({ project, onClose }) {
         role="dialog"
         aria-labelledby="project-title"
       >
-        <main className="flex w-full md:w-[55%] h-auto md:h-full flex-1 border-r border-blackCustom p-8 md:p-16 flex-col overflow-y-auto bg-background relative z-10">
+        {/* ZONE TEXTE */}
+        <main className="flex-1 min-h-0 w-full min-[500px]:w-[55%] border-b min-[500px]:border-b-0 min-[500px]:border-r border-blackCustom p-4 min-[500px]:p-6 flex flex-col overflow-y-auto bg-background relative z-10">
           <div>
             <button
               type="button"
-              onClick={onClose} // Appel direct à la fermeture
-              className="font-liberation text-lg text-accent hover:text-blackCustom transition-colors"
+              onClick={onClose}
+              className="font-liberation text-base min-[500px]:text-lg text-accent hover:text-blackCustom transition-colors"
               aria-label={t('project.closeOverlayLabel')}
             >
               back
             </button>
           </div>
-          <section className="flex flex-col items-start my-8">
-            <div className="mb-8">
+
+          <section className="flex flex-col items-start my-2 min-[500px]:my-4">
+            <div className="mb-4">
               <h2
                 id="project-title"
-                className="text-4xl lg:text-5xl font-liberation mb-2"
+                className="text-xl min-[500px]:text-2xl font-liberation mb-2"
               >
                 {project.name}
               </h2>
               <div className="flex flex-col gap-1">
                 {project.dateDisplay && (
-                  <div className="font-liberation text-sm lg:text-base italic text-accent">
+                  <div className="font-liberation text-[10px] min-[500px]:text-xs italic text-accent">
                     {project.dateDisplay}
                   </div>
                 )}
-                <div className="font-liberation text-sm lg:text-base italic text-accent">
+                <div className="font-liberation text-[10px] min-[500px]:text-xs italic text-accent">
                   {project.coords}
                 </div>
               </div>
             </div>
 
-            <div className="font-liberation lg:text-lg 2xl:text-xl max-w-2xl 2xl:max-w-6xl leading-relaxed space-y-4">
+            <div className="font-liberation text-[12px] min-[500px]:text-[13px] max-w-2xl leading-relaxed space-y-3">
               {paragraphs.map((p, i) => (
-                <p className="text-[14px] lg:text-lg" key={`paragraph-${i}`}>
-                  {p}
-                </p>
+                <p key={`paragraph-${i}`}>{p}</p>
               ))}
             </div>
           </section>
         </main>
 
-        {/* Colonne de droite : Carrousel */}
-        <div className="w-full md:w-[45%] h-[40vh] md:h-full shrink-0 relative">
+        {/* ZONE IMAGE */}
+        <div className="w-full min-[500px]:w-[45%] h-[35vh] min-[500px]:h-full shrink-0 relative bg-background">
           <ImageMarquee
             images={project.images}
             onClick={idx => {
