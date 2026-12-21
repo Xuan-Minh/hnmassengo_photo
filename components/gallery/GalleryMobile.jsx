@@ -130,7 +130,6 @@ const MainViewer = ({
         type="button"
         id={project?.id ? `project-start-${project.id}` : undefined}
         onClick={() => onProjectSelect(project)}
-        // J'ai remplacé md:px-24 par md:px-8 (32px) pour laisser respirer l'image sur mobile paysage
         className="relative w-full h-full cursor-pointer px-8 md:px-12 flex-row group flex items-center justify-center"
         tabIndex={0}
         aria-pressed="false"
@@ -148,7 +147,6 @@ const MainViewer = ({
             alt={project?.name || ''}
             fill
             sizes="(max-width: 1024px) 100vw, 70vw"
-            // object-contain garde l'image entière sans la rogner
             className={`object-contain transition-all group-hover:scale-[1.02] hover:opacity-70 ${
               isMobile ? 'duration-150' : 'duration-300'
             } ${
