@@ -142,7 +142,7 @@ export default function BlogPostItem({
               ref={titleRef}
               className="text-xl lg:text-3xl font-liberation italic mb-2"
             >
-              &ldquo;{displayTitle}&rdquo;
+              {displayTitle}
             </h3>
             <div
               ref={metaRef}
@@ -162,7 +162,7 @@ export default function BlogPostItem({
               ref={titleRef}
               className="text-xl lg:text-3xl font-liberation italic mb-2"
             >
-              &ldquo;{displayTitle}&rdquo;
+              {displayTitle}
             </h3>
             <div
               ref={metaRef}
@@ -195,7 +195,7 @@ export default function BlogPostItem({
               ref={titleRef}
               className="text-xl lg:text-3xl font-liberation italic mb-2"
             >
-              &ldquo;{displayTitle}&rdquo;
+              {displayTitle}
             </h3>
             <span
               ref={metaRef}

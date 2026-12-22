@@ -128,7 +128,7 @@ export default function BlogPostOverlay({ post, onClose, onPrevious, onNext }) {
                   className="text-3xl md:text-4xl lg:text-5xl italic font-normal leading-[0.85] mt-2"
                   id="blog-post-title"
                 >
-                  &ldquo;{displayTitle}&rdquo;
+                  {displayTitle}&rdquo;
                 </h1>
               </div>
 
@@ -209,7 +209,7 @@ export default function BlogPostOverlay({ post, onClose, onPrevious, onNext }) {
                   className="text-3xl md:text-4xl lg:text-5xl italic font-normal leading-[0.85] mt-2"
                   id="blog-post-title"
                 >
-                  &ldquo;{displayTitle}&rdquo;
+                  {displayTitle}&rdquo;
                 </h1>
               </div>
 
