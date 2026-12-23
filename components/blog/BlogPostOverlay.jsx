@@ -125,10 +125,10 @@ export default function BlogPostOverlay({ post, onClose, onPrevious, onNext }) {
                   {post.date}
                 </div>
                 <h1
-                  className="text-3xl md:text-4xl lg:text-5xl italic font-normal leading-[0.85] mt-2"
+                  className="text-2xl md:text-3xl lg:text-4xl italic font-normal leading-[0.85] mt-2"
                   id="blog-post-title"
                 >
-                  {displayTitle}&rdquo;
+                  {displayTitle}
                 </h1>
               </div>
 
@@ -206,10 +206,10 @@ export default function BlogPostOverlay({ post, onClose, onPrevious, onNext }) {
                 </div>
                 {/* Title separate */}
                 <h1
-                  className="text-3xl md:text-4xl lg:text-5xl italic font-normal leading-[0.85] mt-2"
+                  className="text-2xl md:text-3xl lg:text-4xl italic font-normal leading-[0.85] mt-2"
                   id="blog-post-title"
                 >
-                  {displayTitle}&rdquo;
+                  {displayTitle}
                 </h1>
               </div>
 
