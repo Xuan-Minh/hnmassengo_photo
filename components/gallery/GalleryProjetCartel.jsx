@@ -78,27 +78,27 @@ export default function GalleryProjetCartel({ project, onClose }) {
             </button>
           </div>
 
-          <section className="flex flex-col items-start my-2 min-[500px]:my-4">
+          <section className="flex flex-col items-start my-2 min-[500px]:my-4 min-[1200px]:my-6">
             <div className="mb-4">
               <h2
                 id="project-title"
-                className="text-xl min-[500px]:text-2xl font-liberation mb-2"
+                className="text-xl min-[500px]:text-2xl min-[1200px]:text-5xl font-liberation mb-2"
               >
                 {project.name}
               </h2>
               <div className="flex flex-col gap-1">
                 {project.dateDisplay && (
-                  <div className="font-liberation text-[10px] min-[500px]:text-xs italic text-accent">
+                  <div className="font-liberation text-[10px] min-[500px]:text-xs min-[1200px]:text-md italic text-accent">
                     {project.dateDisplay}
                   </div>
                 )}
-                <div className="font-liberation text-[10px] min-[500px]:text-xs italic text-accent">
+                <div className="font-liberation text-[10px] min-[500px]:text-xs min-[1200px]:text-md italic text-accent">
                   {project.coords}
                 </div>
               </div>
             </div>
 
-            <div className="font-liberation text-[12px] min-[500px]:text-[13px] max-w-2xl leading-relaxed space-y-3">
+            <div className="font-liberation text-[12px] min-[500px]:text-[14px] min-[1200px]:text-[16px] max-w-4xl leading-relaxed space-y-3">
               {paragraphs.map((p, i) => (
                 <p key={`paragraph-${i}`}>{p}</p>
               ))}
